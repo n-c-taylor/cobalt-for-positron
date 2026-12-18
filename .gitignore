@@ -1,0 +1,40 @@
+# Dependencies and release artifacts
+node_modules/
+*.vsix
+*.zip
+*.log
+coverage/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.Renviron
+.aws/
+.codex/
+.agents/
+
+# Keep the shared F5 configuration
+.vscode/*
+!/.vscode/launch.json
+.vscode-test/
+.positron/
+.Rproj.user/
+.DS_Store
+Thumbs.db
+
+# R sessions and rendered examples
+.Rhistory
+.RData
+.Ruserdata
+Rplots.pdf
+.quarto/
+/examples/*.html
+/examples/*_files/
+/examples/*_cache/
+/examples/*.knit.md
+/examples/*.utf8.md
+
+# Local reference screenshots
+/Screenshot from *.png

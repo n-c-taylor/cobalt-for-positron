@@ -1,0 +1,22 @@
+---
+title: "Fuel economy"
+format: html
+---
+
+## How does weight affect mileage?
+
+```{r}
+#| label: fit
+cars <- mtcars
+model <- lm(mpg ~ wt, data = cars)
+
+summary(model)
+```
+
+Each point represents one car.
+
+```{r}
+#| label: plot
+ggplot2::ggplot(cars, ggplot2::aes(x = wt, y = mpg)) +
+  ggplot2::geom_point(colour = "steelblue")
+```

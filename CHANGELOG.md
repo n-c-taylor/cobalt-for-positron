@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.0
+
+- Added Classic and Enhanced themes with a shared slate workbench and navy editor.
+- Added Positron-specific colors for the Console, Variables, Plots, Data Explorer, action bars and menus.
+- Added full-width chunk backgrounds in R Markdown and Quarto source editors, including edits and split views.
+- Included R, tidyverse, ggplot2 and document examples, previews and automated tests.

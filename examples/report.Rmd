@@ -1,0 +1,21 @@
+---
+title: "Iris measurements"
+output: html_document
+---
+
+## Species averages
+
+```{r averages, echo=TRUE}
+library(dplyr)
+averages <- iris %>%
+  group_by(Species) %>%
+  summarise(width = mean(Sepal.Width, na.rm = TRUE))
+
+print(averages)
+```
+
+Compare the averages with the individual observations.
+
+```{r distribution}
+boxplot(Sepal.Width ~ Species, data = iris)
+```

@@ -1,0 +1,33 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Cobalt – RStudio Classic",
+  "type": "dark",
+  "include": "./shared.json",
+  "semanticHighlighting": false,
+  "tokenColors": [
+    {
+      "name": "Calls",
+      "scope": "entity.name.function, support.function, meta.function-call.r",
+      "settings": {
+        "foreground": "#FFFFFF",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Namespaces",
+      "scope": "entity.name.namespace.r, support.namespace.r",
+      "settings": {
+        "foreground": "#FFFFFF",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Parameters and argument names",
+      "scope": "variable.parameter",
+      "settings": {
+        "foreground": "#FFFFFF",
+        "fontStyle": ""
+      }
+    }
+  ]
+}

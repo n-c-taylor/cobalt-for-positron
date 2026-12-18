@@ -1,0 +1,17 @@
+# Ship only the extension, its icon and the files referenced by its README.
+**/*
+!package.json
+!extension.js
+!chunks.js
+!themes/*.json
+!LICENSE
+!README.md
+!CHANGELOG.md
+!docs/logo.png
+!docs/classic.png
+!docs/enhanced.png
+!docs/quarto.png
+!docs/PALETTE.md
+!examples/*.R
+!examples/*.Rmd
+!examples/*.qmd
