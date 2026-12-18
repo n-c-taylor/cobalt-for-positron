@@ -18,17 +18,18 @@ async function grammar(env, path) {
   return response.text();
 }
 
-let positronR, stockR, markdown;
+let positronR, stockR, python, markdown;
 before(async () => {
   await onig.loadWASM(fs.readFileSync(require.resolve('vscode-oniguruma/release/onig.wasm')));
-  [positronR, stockR, markdown] = await Promise.all([
+  [positronR, stockR, python, markdown] = await Promise.all([
     grammar('POSITRON_R', pos + 'positron-r/syntaxes/r.tmGrammar.gen.json'),
     grammar('STOCK_R', pos + 'r/syntaxes/r.tmLanguage.json'),
+    grammar('PYTHON_GRAMMAR', pos + 'python/syntaxes/MagicPython.tmLanguage.json'),
     grammar('QUARTO_GRAMMAR', quarto + 'syntaxes/quarto.tmLanguage')
   ]);
 });
 
-async function tokenizer(theme, r, embedded) {
+async function tokenizer(theme, scopeName, r = positronR) {
   const registry = new tm.Registry({
     onigLib: Promise.resolve(onig),
     theme: { settings: [
@@ -37,11 +38,12 @@ async function tokenizer(theme, r, embedded) {
     ] },
     loadGrammar: async scope => {
       if (scope === 'source.r') return JSON.parse(r);
+      if (scope === 'source.python') return JSON.parse(python);
       if (scope === 'text.html.quarto') return tm.parseRawGrammar(markdown, 'quarto.tmLanguage');
       return null;
     }
   });
-  const g = await registry.loadGrammar(embedded ? 'text.html.quarto' : 'source.r');
+  const g = await registry.loadGrammar(scopeName);
   const palette = registry.getColorMap();
   let stack = tm.INITIAL;
   return (line, colors = {}) => {
@@ -77,11 +79,32 @@ for (const entry of manifest.contributes.themes) {
     for (let n = 1; n <= 6; n++) assert.equal(shared.colors['editorBracketHighlight.foreground' + n], white);
   });
 
+  for (const embedded of [false, true]) {
+    test(entry.label + (embedded ? ' / Quarto Python' : ' / Python'), async () => {
+      const check = await tokenizer(theme, embedded ? 'text.html.quarto' : 'source.python');
+      if (embedded) check('```{python}');
+      check('import pandas as pd', { import: '#FF9D00', pandas: white, pd: white });
+      check('@dataclass(frozen=True)', { '@': call, dataclass: call, frozen: arg, True: pink });
+      check('class Trend(Base):', { class: '#FF9D00', Trend: pkg, Base: pkg });
+      check('    @classmethod', { classmethod: call });
+      check('    def fit(cls, data=None):', { fit: call, data: arg, None: pink });
+      check('        return clean(pd.read_csv(path, header=0).dropna())', {
+        return: '#FF9D00', clean: call, '(': white, pd: white, read_csv: call, path: white,
+        header: arg, '=': op, 0: pink, dropna: call, ')': white
+      });
+      check('print(f"Mean: {df.mean():.2f}") # comment', {
+        print: call, Mean: '#3AD900', '{': op, df: white, mean: call, ':.2f': op, '}': op, '# comment': '#0088FF'
+      });
+      check('if value is not None:', { value: white, is: '#FF9D00', not: '#FF9D00', None: pink });
+      if (embedded) check('```');
+    });
+  }
+
   for (const mode of ['Positron R', 'R Markdown', 'Quarto', 'VS Code R']) {
     test(entry.label + ' / ' + mode, async () => {
       const embedded = ['R Markdown', 'Quarto'].includes(mode);
       const stock = mode === 'VS Code R';
-      const check = await tokenizer(theme, stock ? stockR : positronR, embedded);
+      const check = await tokenizer(theme, embedded ? 'text.html.quarto' : 'source.r', stock ? stockR : positronR);
       if (embedded) {
         check('## Results', { Results: '#C8E4FD' });
         check('');

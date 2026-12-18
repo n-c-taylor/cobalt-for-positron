@@ -17,11 +17,12 @@ Both theme files include [shared.json](../themes/shared.json). That file holds a
 | Keywords | `#FF9D00` | Same |
 | Assignments, operators, pipes and formulas | `#BED6FF` | Same |
 | Numbers and logical constants | `#FF628C` | Same |
+| Python f-string braces and format specifiers | `#BED6FF` | Same |
 | Strings | `#3AD900` | Same |
 | Comments | `#0088FF` italic | Same |
 | Markdown headings | `#C8E4FD` | Same |
-| Function calls | `#FFFFFF` | `#FFB054` |
-| Package namespaces | `#FFFFFF` | `#FFDD00` |
+| Function calls, Python methods and decorators | `#FFFFFF` | `#FFB054` |
+| Package namespaces, Python class declarations and base classes | `#FFFFFF` | `#FFDD00` |
 | Formal parameters and named arguments | `#FFFFFF` | `#87CECB` |
 | New columns, summary names and aesthetic labels | `#FFFFFF` | `#87CECB` |
 
@@ -51,4 +52,4 @@ The Console, Files and Variables panes share the editor’s navy background. Lig
 - RStudio’s [Cobalt theme](https://github.com/rstudio/rstudio/blob/main/src/cpp/session/resources/themes/cobalt.rstheme) defines the editor and marker colors. [Ace R highlighting](https://github.com/rstudio/rstudio/blob/main/src/gwt/acesupport/acemode/r_highlight_rules.js) distinguishes keywords, special functions, identifiers and infix operators.
 - RStudio’s [theme CSS](https://github.com/rstudio/rstudio/blob/main/src/gwt/src/org/rstudio/core/client/theme/res/themeStyles.css) and [ThemeColors](https://github.com/rstudio/rstudio/blob/main/src/gwt/src/org/rstudio/core/client/theme/ThemeColors.java) supply the slate shades and row opacities.
 - Positron’s [R grammar](https://github.com/posit-dev/positron/blob/main/extensions/positron-r/syntaxes/r.tmGrammar.gen.json) assigns `variable.parameter` to both formal parameters and argument labels. `variable.object` keeps references white. The [bundled VS Code grammar](https://github.com/posit-dev/positron/blob/main/extensions/r/syntaxes/r.tmLanguage.json) needs an explicit reset inside `meta.function-call.arguments.r` so call colors do not spread to operands.
-- [Quarto’s grammar](https://github.com/quarto-dev/quarto/blob/main/apps/vscode/syntaxes/quarto.tmLanguage) embeds the R grammar for executable R cells. The same syntax selectors work in both document types.
+- [Quarto’s grammar](https://github.com/quarto-dev/quarto/blob/main/apps/vscode/syntaxes/quarto.tmLanguage) embeds the R and Python grammars for their respective executable cells. The same syntax selectors work in both document types.

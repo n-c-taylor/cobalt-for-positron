@@ -327,15 +327,15 @@
     },
     {
       "name": "Operators and formulas",
-      "scope": "keyword.operator, keyword.accessor, punctuation.accessor.colons.r, keyword.other.r",
+      "scope": "keyword.operator, keyword.accessor, punctuation.accessor.colons.r, keyword.other.r, meta.fstring.python constant.character.format.placeholder.other.python, storage.type.format.python",
       "settings": {
         "foreground": "#BED6FF",
         "fontStyle": ""
       }
     },
     {
-      "name": "Loop membership",
-      "scope": "keyword.operator.word.r",
+      "name": "Word operators",
+      "scope": "keyword.operator.word.r, keyword.operator.logical.python",
       "settings": {
         "foreground": "#FF9D00",
         "fontStyle": ""

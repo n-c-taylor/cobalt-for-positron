@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Added Python highlighting in scripts and Quarto cells. Both themes distinguish f-string formatting and word operators.
+- Enhanced highlights function and method calls, decorators, class declarations, base classes and keyword arguments. Classic keeps those names white.
+- Added a Python analysis example, a side-by-side preview and automated Python highlighting tests.
+
 ## 1.0.0
 
 - Added Classic and Enhanced themes with a shared slate workbench and navy editor.

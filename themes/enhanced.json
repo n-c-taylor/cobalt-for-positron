@@ -7,15 +7,15 @@
   "tokenColors": [
     {
       "name": "Calls",
-      "scope": "entity.name.function, support.function, meta.function-call.r",
+      "scope": "entity.name.function, support.function, meta.function-call.r, meta.function-call.generic.python, meta.function.decorator.python support.type.python",
       "settings": {
         "foreground": "#FFB054",
         "fontStyle": ""
       }
     },
     {
-      "name": "Namespaces",
-      "scope": "entity.name.namespace.r, support.namespace.r",
+      "name": "Namespaces and Python classes",
+      "scope": "entity.name.namespace.r, support.namespace.r, entity.name.namespace.python, entity.name.type.class.python, entity.other.inherited-class.python",
       "settings": {
         "foreground": "#FFDD00",
         "fontStyle": ""

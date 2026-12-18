@@ -15,3 +15,5 @@
 !examples/*.R
 !examples/*.Rmd
 !examples/*.qmd
+!docs/python.png
+!examples/*.py
