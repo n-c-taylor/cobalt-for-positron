@@ -1,0 +1,70 @@
+name: Publish to Open VSX
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'n-c-taylor/cobalt-for-positron' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    environment: publish
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify the released VSIX
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import zipfile
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+              raise SystemExit("Expected a stable release tag such as v1.1.0")
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          version = tag[1:]
+          filename = f"cobalt-for-positron-{version}.vsix"
+          # Use the release asset as published, without rebuilding from a branch.
+          api = f"repos/{repo}/releases"
+          release = json.loads(subprocess.check_output(["gh", "api", f"{api}/tags/{tag}"]))
+          assets = [a for a in release["assets"] if a["name"] == filename and a["state"] == "uploaded"]
+          if len(assets) != 1:
+              raise SystemExit(f"Attach {filename} to the release before publishing")
+
+          asset = assets[0]
+          data = subprocess.check_output([
+              "gh", "api", f"{api}/assets/{asset['id']}", "-H", "Accept: application/octet-stream"
+          ])
+          if asset.get("digest") != "sha256:" + hashlib.sha256(data).hexdigest():
+              raise SystemExit("VSIX digest missing or incorrect")
+
+          Path(filename).write_bytes(data)
+          with zipfile.ZipFile(filename) as vsix:
+              manifest = json.loads(vsix.read("extension/package.json"))
+          if (manifest["publisher"], manifest["name"], manifest["version"]) != (
+              "n-c-taylor", "cobalt-for-positron", version
+          ):
+              raise SystemExit("VSIX identity or version does not match this release")
+
+          with open(os.environ["GITHUB_ENV"], "a") as output:
+              print(f"VSIX={filename}", file=output)
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Publish with Open VSX trusted publishing
+        run: npx --yes --ignore-scripts ovsx@1.5.0 publish "$VSIX" --trusted-publishing

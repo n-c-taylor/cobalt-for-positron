@@ -1,24 +1,27 @@
 # Cobalt for Positron <img src="docs/logo.png" align="right" height="139" alt="Cobalt for Positron logo" />
 
-[![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-324C63)](CHANGELOG.md)
+[![Open VSX version](https://img.shields.io/open-vsx/v/n-c-taylor/cobalt-for-positron?color=324C63)](https://open-vsx.org/extension/n-c-taylor/cobalt-for-positron)
+[![Open VSX downloads](https://img.shields.io/open-vsx/dt/n-c-taylor/cobalt-for-positron?color=324C63)](https://open-vsx.org/extension/n-c-taylor/cobalt-for-positron)
 [![MIT License](https://img.shields.io/badge/license-MIT-324C63)](LICENSE)
-[![Search Open VSX](https://img.shields.io/badge/Open%20VSX-search-002240)](https://open-vsx.org/?search=cobalt-for-positron)
 [![Download VSIX from GitHub Releases](https://img.shields.io/badge/Download-VSIX-002240?logo=github&logoColor=white)](https://github.com/n-c-taylor/cobalt-for-positron/releases/latest)
 
 Bring RStudio’s Cobalt palette to Positron and VS Code. **Classic** keeps R and Python names white. **Enhanced** highlights calls and argument labels in both languages, plus R packages and Python classes. Both share a navy editor and Console, slate toolbars and shaded code chunks in R Markdown and Quarto.
 
 ## Installation
 
-**Positron** — Open the Extensions panel and search [Open VSX](https://open-vsx.org/?search=cobalt-for-positron) for `n-c-taylor.cobalt-for-positron`. When the listing is available, select **Cobalt for Positron** by **n-c-taylor** and click **Install**.
+### Install in Positron
+
+1. Open **Extensions** with **Ctrl+Shift+X** (**Cmd+Shift+X** on macOS).
+2. Search for `@id:n-c-taylor.cobalt-for-positron`.
+3. Select [Cobalt for Positron](https://open-vsx.org/extension/n-c-taylor/cobalt-for-positron) by **n-c-taylor** and click **Install**.
+4. [Choose Classic or Enhanced](#choose-a-theme). Both themes are included.
 
 ### Manual installation in Positron or VS Code
 
-1. Open the [latest GitHub release](https://github.com/n-c-taylor/cobalt-for-positron/releases/latest). Under **Assets**, download the file ending in `.vsix`, such as `cobalt-for-positron-1.1.0.vsix`. Leave the file intact.
+1. Open the [latest GitHub release](https://github.com/n-c-taylor/cobalt-for-positron/releases/latest). Under **Assets**, download the file ending in `.vsix` and leave it intact.
 2. In Positron or VS Code, open the Command Palette with **Ctrl+Shift+P** (**Cmd+Shift+P** on macOS).
 3. Run **Extensions: Install from VSIX...** and select the downloaded file.
 4. Reload the window if prompted, then [choose a Cobalt theme](#choose-a-theme).
-
-If a release is unavailable, you can [preview both themes from source](#run-from-source).
 
 ## Choose a theme
 
