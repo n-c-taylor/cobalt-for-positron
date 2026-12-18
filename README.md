@@ -1,6 +1,6 @@
-<img align="right" src="docs/logo.png" alt="Cobalt for Positron logo" width="120" height="120">
-
 # Cobalt for Positron
+
+<img align="right" src="docs/logo.png" alt="Cobalt for Positron logo" width="120" height="120">
 
 [![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-324C63)](CHANGELOG.md)
 [![MIT License](https://img.shields.io/badge/license-MIT-324C63)](LICENSE)
