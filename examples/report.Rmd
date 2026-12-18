@@ -9,7 +9,7 @@ output: html_document
 library(dplyr)
 averages <- iris %>%
   group_by(Species) %>%
-  summarise(width = mean(Sepal.Width, na.rm = TRUE))
+  summarise(width = round(mean(Sepal.Width, na.rm = TRUE), 2))
 
 print(averages)
 ```

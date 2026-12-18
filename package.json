@@ -1,7 +1,7 @@
 {
   "name": "cobalt-for-positron",
   "displayName": "Cobalt for Positron",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "n-c-taylor",
   "description": "RStudio Cobalt for Positron and VS Code, with Classic and Enhanced highlighting for R and Python and shaded R Markdown and Quarto chunks.",
   "license": "MIT",

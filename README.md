@@ -27,9 +27,21 @@ Bring RStudio’s Cobalt palette to Positron and VS Code. **Classic** keeps R an
 
 Open the Command Palette with **Ctrl+Shift+P** (**Cmd+Shift+P** on macOS), run **Preferences: Color Theme** and type **Cobalt**. Select either theme to apply it. Switch between them at any time using the same command.
 
+Both themes brighten the indentation guide for the current block.
+
+### Rainbow brackets
+
+Compare line 10 of [analysis.R](examples/analysis.R). The code selects finite mileage values, computes their mean and rounds it to one decimal place. In Enhanced, follow the pink square brackets around `is.finite(mpg)` to see where the filter ends.
+
+| Classic | Enhanced |
+| --- | --- |
+| ![Classic keeps all bracket pairs white in the nested mileage calculation](docs/brackets-classic.png) | ![Enhanced uses different colors for round, mean, indexing and is.finite bracket pairs](docs/brackets-enhanced.png) |
+
+Enhanced cycles through six colors as you nest parentheses, brackets and braces. If all pairs appear white in Enhanced, check that `editor.bracketPairColorization.enabled` is on.
+
 ## Cobalt – RStudio Enhanced
 
-Follow a pipeline by its amber calls and yellow package names. Turquoise marks formal parameters and argument names, including output columns and aesthetic labels. In `aes(x = wt)`, the label `x` is turquoise and the existing column `wt` stays white.
+Follow a pipeline by its amber calls and yellow package names. Turquoise marks formal parameters and argument names, including output columns and aesthetic labels. In `aes(x = cyl)`, the label `x` is turquoise and the existing column `cyl` stays white.
 
 ![Enhanced theme showing a dplyr pipeline, a linear model and ggplot2 in Positron](docs/enhanced.png)
 
@@ -45,7 +57,11 @@ Open [analysis.py](examples/analysis.py) to compare both themes. In Enhanced, fo
 
 Both themes use pale blue for f-string braces and format specifiers. In `f"{fit.slope:.2f}"`, the expression stays white and the surrounding string text is green.
 
-![Classic and Enhanced highlighting of a Python dataclass, a NumPy call and an f-string](docs/python.png)
+On line 28, the three nested NumPy calls calculate the root mean squared error of the fitted line.
+
+| Classic | Enhanced |
+| --- | --- |
+| ![Classic Python highlighting with white parentheses around nested NumPy calls](docs/python-classic.png) | ![Enhanced Python highlighting with color-coded parentheses around sqrt, mean and square](docs/python.png) |
 
 Positron’s bundled Python grammar treats module names and aliases like ordinary variables, so `np` stays white in `np.polyfit()`. Enhanced uses yellow for module names when a grammar identifies them as namespaces.
 

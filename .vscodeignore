@@ -10,10 +10,13 @@
 !docs/logo.png
 !docs/classic.png
 !docs/enhanced.png
+!docs/brackets-classic.png
+!docs/brackets-enhanced.png
 !docs/quarto.png
 !docs/PALETTE.md
 !examples/*.R
 !examples/*.Rmd
 !examples/*.qmd
 !docs/python.png
+!docs/python-classic.png
 !examples/*.py

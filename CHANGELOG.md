@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Enhanced colors bracket pairs by nesting depth. Classic keeps all bracket pairs white.
+- Both themes use a brighter indentation guide for the current block.
+
 ## 1.1.0
 
 - Added Python highlighting in scripts and Quarto cells. Both themes distinguish f-string formatting and word operators.

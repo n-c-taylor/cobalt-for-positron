@@ -71,12 +71,21 @@ for (const entry of manifest.contributes.themes) {
   const call = enhanced ? '#FFB054' : white;
   const pkg = enhanced ? '#FFDD00' : white;
 
-  test(entry.label + ' uses only shared UI colors', () => {
+  test(entry.label + ' shares workbench colors except for nested brackets', () => {
     assert.equal(theme.name, entry.label);
     assert.equal(theme.include, './shared.json');
-    assert.equal(theme.colors, undefined);
     assert.equal(theme.semanticHighlighting, false);
-    for (let n = 1; n <= 6; n++) assert.equal(shared.colors['editorBracketHighlight.foreground' + n], white);
+    const colors = { ...shared.colors, ...theme.colors };
+    const palette = enhanced
+      ? [white, arg, call, '#C8B6FF', pink, pkg]
+      : Array(6).fill(white);
+    const levels = palette.map((_, i) => 'editorBracketHighlight.foreground' + (i + 1));
+    assert.deepEqual(levels.map(key => colors[key]), palette);
+    for (const key of Object.keys(theme.colors ?? {})) assert.ok(levels.includes(key), key);
+    assert.equal(colors['editorBracketMatch.background'], '#80808080');
+    assert.equal(colors['editorBracketMatch.border'], '#00000000');
+    assert.equal(colors['editorIndentGuide.background1'], '#224466');
+    assert.equal(colors['editorIndentGuide.activeBackground1'], '#8091A0');
   });
 
   for (const embedded of [false, true]) {

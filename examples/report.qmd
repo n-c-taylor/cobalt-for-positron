@@ -10,13 +10,14 @@ format: html
 cars <- mtcars
 model <- lm(mpg ~ wt, data = cars)
 
-summary(model)
+round(confint(model, level = 0.95), 2)
 ```
 
-Each point represents one car.
+Each point represents one car. The line shows the fitted trend.
 
 ```{r}
 #| label: plot
 ggplot2::ggplot(cars, ggplot2::aes(x = wt, y = mpg)) +
-  ggplot2::geom_point(colour = "steelblue")
+  ggplot2::geom_point(colour = "steelblue") +
+  ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE)
 ```

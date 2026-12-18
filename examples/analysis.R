@@ -1,11 +1,13 @@
 # Fuel economy by transmission
 summarize_cars <- function(cars, minimum = 2L) {
   cars |>
-    dplyr::mutate(transmission = ifelse(am == 1, "Manual", "Automatic")) |>
+    dplyr::mutate(
+      transmission = ifelse(am == 1, "Manual", "Automatic")
+    ) |>
     dplyr::group_by(transmission, cyl) |>
     dplyr::summarise(
-      count = dplyr::n(),
-      average = mean(mpg, na.rm = TRUE),
+      count = sum(is.finite(mpg)),
+      average = round(mean(mpg[is.finite(mpg)]), 1),
       .groups = "drop"
     ) |>
     dplyr::filter(count >= minimum)

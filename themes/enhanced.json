@@ -4,6 +4,13 @@
   "type": "dark",
   "include": "./shared.json",
   "semanticHighlighting": false,
+  "colors": {
+    "editorBracketHighlight.foreground2": "#87CECB",
+    "editorBracketHighlight.foreground3": "#FFB054",
+    "editorBracketHighlight.foreground4": "#C8B6FF",
+    "editorBracketHighlight.foreground5": "#FF628C",
+    "editorBracketHighlight.foreground6": "#FFDD00"
+  },
   "tokenColors": [
     {
       "name": "Calls",

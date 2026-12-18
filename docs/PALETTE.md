@@ -1,13 +1,16 @@
 # Cobalt palette
 
-Both theme files include [shared.json](../themes/shared.json). That file holds all workbench colors and common syntax rules. The two entry points add only the three groups of variant rules and disable semantic highlighting. The decoration provider sets the chunk background separately because a token rule cannot paint empty lines.
+Both themes include [shared.json](../themes/shared.json) for workbench colors and common syntax rules. Enhanced overrides the nested bracket colors. Both themes disable semantic highlighting. The decoration provider sets the chunk background separately because a token rule cannot paint empty lines.
 
 ## Editor and syntax
 
 | Role | Classic | Enhanced |
 | --- | --- | --- |
 | Editor, terminal and Console | `#002240` | Same |
-| Foreground, cursor, identifiers and brackets | `#FFFFFF` | Same |
+| Foreground, cursor and identifiers | `#FFFFFF` | Same |
+| Bracket pairs by depth | `#FFFFFF` | `#FFFFFF`, `#87CECB`, `#FFB054`, `#C8B6FF`, `#FF628C`, `#FFDD00` |
+| Active indentation guide | `#8091A0` | Same |
+| Inactive indentation guide | `#224466` | Same |
 | Gutter | `#011E3A` | Same |
 | Line numbers | `#8091A0` | Same |
 | Selection | `#B36539BF` | Same |
