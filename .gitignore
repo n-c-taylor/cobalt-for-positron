@@ -30,6 +30,7 @@ Thumbs.db
 .Ruserdata
 Rplots.pdf
 .quarto/
+/README.html
 /README_files/
 /examples/*.html
 /examples/*_files/
