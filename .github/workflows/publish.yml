@@ -6,11 +6,17 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
-  publish:
+  test:
     if: github.repository == 'n-c-taylor/cobalt-for-positron' && !github.event.release.prerelease
+    uses: ./.github/workflows/test.yml
+
+  publish:
+    needs: test
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     environment: publish
     timeout-minutes: 10

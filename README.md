@@ -73,13 +73,13 @@ Cobalt shades executable chunk interiors across the editor, including blank line
 
 ![Quarto document with two shaded R chunks and unshaded prose](docs/quarto.png)
 
-**If chunks look grey or the fences are shaded**, Quarto may be adding its own layer. For the exact background shown above, select **Off** for **Quarto › Cells › Background: Color** (`quarto.cells.background.color`). Cobalt works independently of this optional preference.
+If Quarto’s own shading is enabled, Cobalt offers once to turn it off. Choose **Turn Off Quarto Shading** for the look shown above, or **Keep Both** to leave your settings unchanged. The change applies across themes in your user settings, or just in the current workspace if it overrides the setting. You can change **Quarto › Cells › Background: Color** (`quarto.cells.background.color`) at any time.
 
 The source editor supports backtick and tilde fences with braced engine names, including named chunks and chunk options. An unfinished chunk extends to the end of the file. Plain Markdown examples, inline code and visual editing surfaces are outside the decoration provider’s scope.
 
 ## Compatibility
 
-Cobalt has no runtime dependencies and never changes your settings. Both themes use TextMate highlighting and disable semantic highlighting by default. If colors differ from the previews, check your semantic highlighting, token color and bracket color overrides.
+Cobalt has no runtime dependencies and only changes settings with your permission. Both themes use TextMate highlighting and disable semantic highlighting by default. If colors differ from the previews, check your semantic highlighting, token color and bracket color overrides.
 
 - Positron’s R grammar gives the closest match. VS Code’s bundled R grammar leaves some package prefixes unclassified, so they can stay white in Enhanced. Other R extensions can supply different scopes. A theme cannot distinguish tokens that share a scope.
 - RStudio’s Ace and Positron classify some built-ins and punctuation differently. For example, Positron treats `library` as a keyword and commas as operators. Use `TRUE` and `FALSE` for consistent logical colors. Short aliases `T` and `F` can be ordinary identifiers.

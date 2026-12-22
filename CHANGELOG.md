@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Classic and Enhanced now offer once to turn off Quarto’s extra background shading when you open an R Markdown or Quarto file in Quarto mode. If shading is already off, no prompt appears. Choose **Keep Both** or dismiss the prompt to leave your settings unchanged.
+- Chunk shading updates 100 ms after you pause typing. Split editors update together, and switching themes still refreshes shading immediately.
+- Reduced the VSIX size by about 96% with a smaller icon and GitHub-hosted screenshots and examples. The themes still work offline.
+- Added automated tests for pushes, pull requests and releases. Open VSX publishing now waits for the tests to pass.
+
 ## 1.2.0
 
 - Enhanced colors bracket pairs by nesting depth. Classic keeps all bracket pairs white.

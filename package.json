@@ -1,7 +1,7 @@
 {
   "name": "cobalt-for-positron",
   "displayName": "Cobalt for Positron",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "publisher": "n-c-taylor",
   "description": "RStudio Cobalt for Positron and VS Code, with Classic and Enhanced highlighting for R and Python and shaded R Markdown and Quarto chunks.",
   "license": "MIT",
@@ -9,7 +9,7 @@
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Themes"],
   "keywords": ["cobalt", "rstudio", "positron", "R", "python", "quarto", "rmarkdown"],
-  "icon": "docs/logo.png",
+  "icon": "docs/icon.png",
   "galleryBanner": { "color": "#002240", "theme": "dark" },
   "main": "./extension.js",
   "activationEvents": ["onStartupFinished"],

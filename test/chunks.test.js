@@ -27,12 +27,14 @@ test('literal fences, longer closers and unfinished edits', () => {
   assert.deepEqual(chunkLines(doc), []);
 });
 
-test('refresh all visible splits after edits and clear decorations on theme changes', () => {
+test('debounce edits per document and refresh visible splits immediately on theme changes', t => {
+  t.mock.timers.enable();
   let theme = manifest.contributes.themes[0].label;
   const lines = ['```{r}', '', '```'];
   const doc = document('test.QMD', lines);
   const editor = document => ({
-    document, setDecorations(type, ranges) {
+    document, updates: 0, setDecorations(type, ranges) {
+      this.updates++;
       assert.deepEqual(type, { isWholeLine: true, backgroundColor: '#1A3954' });
       this.ranges = ranges.map(range => range.coords);
     }
@@ -54,21 +56,40 @@ test('refresh all visible splits after edits and clear decorations on theme chan
       onDidChangeTextDocument: listen('edit')
     }
   };
-  require('../extension').registerShading({ subscriptions: [] }, vscode);
+  const context = { subscriptions: [], globalState: new Map() };
+  require('../extension').registerShading(context, vscode);
   assert.deepEqual(left.ranges, [[1, 0, 1, 0]]);
   assert.equal(plain.ranges, undefined);
-  vscode.window.visibleTextEditors.push(right);
+  const other = editor(document('other.Rmd', ['```{r}', 'y', '```']));
+  vscode.window.visibleTextEditors.push(right, other);
   events.visible();
   assert.deepEqual(right.ranges, left.ranges);
+  const edit = document => events.edit({ document, contentChanges: [{}] });
+  edit(doc);
+  edit(other.document);
+  t.mock.timers.tick(60);
   lines.splice(2, 0, 'x <- 1');
-  events.edit({ document: doc, contentChanges: [{}] });
+  edit(doc);
+  t.mock.timers.tick(40);
+  assert.equal(other.updates, 2);
+  assert.equal(right.updates, 1);
+  t.mock.timers.tick(60);
+  assert.equal(right.updates, 2);
   assert.deepEqual(left.ranges, [[1, 0, 2, 6]]);
   assert.deepEqual(right.ranges, left.ranges);
+  edit(doc);
   theme = 'Default Dark Modern';
   events.config({ affectsConfiguration: key => key === 'workbench.colorTheme' });
   assert.deepEqual(left.ranges, []);
   assert.deepEqual(right.ranges, []);
+  edit(doc);
+  t.mock.timers.tick(150);
+  assert.equal(right.updates, 3);
   theme = manifest.contributes.themes[1].label;
   events.theme();
   assert.deepEqual(right.ranges, [[1, 0, 2, 6]]);
+  edit(doc);
+  for (const subscription of context.subscriptions) subscription?.dispose?.();
+  t.mock.timers.tick(150);
+  assert.equal(right.updates, 4);
 });
